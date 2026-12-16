@@ -1,0 +1,14 @@
+Corporate Banking Onboarding Brief (16 Dec 2026) — Group ExCo & Senior Stakeholders
+
+Key Developments:
+- HSBC: HSBC digital onboarding synergies delivered 60,000 new-to-bank customers while CIB servicing agents cut client resolution times by over 30%.
+- Citi: Citi scaled GenAI across 6,000 Services agents in 72 countries, cutting corporate onboarding document review times by 80%.
+
+News:
+- UBS: UBS reached 608 live AI use cases (+81% YoY), deploying Harvey in Group Legal while expanding APAC corporate and wealth hiring.
+
+Propositions:
+- J.P. Morgan: J.P. Morgan Kinexys partnered with DBS and Partior to offer Tier-1 multinationals 24/7 tokenized USD settlement with embedded KYC/AML screening.
+
+Thought Leadership:
+- Industry: FCA’s Mills Review warns senior managers must evidence AI gates and real-time Corporate Digital Identity audit trails for onboarding decisions.
