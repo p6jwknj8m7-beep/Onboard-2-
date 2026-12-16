@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Corporate Banking Onboarding — Daily Executive Brief Studio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tab-active {
+      background-color: #0f172a;
+      color: #ffffff;
+    }
+    .tab-inactive {
+      background-color: #ffffff;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+    }
+    .tab-inactive:hover {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .brief-paper {
+      background: linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <!-- Top Executive Bar -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-amber-500/15 border border-amber-400/30 flex items-center justify-center shrink-0">
+          <i data-lucide="landmark" class="w-5 h-5 text-amber-400"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-semibold tracking-tight truncate">Corporate Banking Onboarding Brief</h1>
+          <p class="text-xs text-slate-400 truncate">Daily Intelligence Studio • HSBC, Citi, J.P. Morgan, UBS &amp; Peers</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span id="header-date-badge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">
+          <i data-lucide="calendar" class="w-3.5 h-3.5 text-amber-400"></i>
+          16 Dec 2026
+        </span>
+        <div id="header-word-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+          <span id="header-word-count">0</span> / <span id="header-word-cap">300</span> words
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-5">
+    <!-- Navigation Tabs & Quick Actions -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <nav class="flex flex-wrap items-center gap-2" aria-label="Workspace views">
+        <button id="tab-btn-brief" type="button" class="tab-active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition">
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+          Daily Brief (&le;300w)
+        </button>
+        <button id="tab-btn-signals" type="button" class="tab-inactive px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition">
+          <i data-lucide="radar" class="w-4 h-4"></i>
+          Signal Feed (<span id="active-signal-count">0</span>)
+        </button>
+        <button id="tab-btn-prompt" type="button" class="tab-inactive px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition">
+          <i data-lucide="terminal" class="w-4 h-4"></i>
+          Daily Prompt
+        </button>
+      </nav>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-preview-email" type="button" class="px-3 py-2 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 inline-flex items-center gap-1.5 transition">
+          <i data-lucide="mail" class="w-3.5 h-3.5 text-slate-500"></i>
+          Stakeholder Preview
+        </button>
+        <button id="btn-download-md" type="button" class="px-3 py-2 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 inline-flex items-center gap-1.5 transition">
+          <i data-lucide="download" class="w-3.5 h-3.5 text-slate-500"></i>
+          Export .md
+        </button>
+        <button id="btn-copy-brief" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 inline-flex items-center gap-1.5 transition">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          Copy Brief
+        </button>
+      </div>
+    </div>
+
+    <!-- VIEW 1: DAILY BRIEFING -->
+    <section id="view-brief" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Left Controls Column -->
+      <aside class="lg:col-span-4 space-y-4">
+        <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Briefing Controls</h2>
+            <button id="btn-reset-defaults" type="button" class="text-xs text-slate-500 hover:text-slate-900 underline underline-offset-2">Reset</button>
+          </div>
+
+          <!-- Audience Selector -->
+          <div class="space-y-1.5">
+            <label for="select-audience" class="block text-xs font-medium text-slate-700">Senior Stakeholder Audience</label>
+            <select id="select-audience" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900">
+              <option value="exco">Group ExCo &amp; Board Risk Committee</option>
+              <option value="cib">Head of Corporate &amp; Institutional Banking</option>
+              <option value="kyc">Chief Compliance &amp; Global KYC Officer</option>
+              <option value="treasury">Global Head of Treasury &amp; Product</option>
+            </select>
+          </div>
+
+          <!-- Edition Date -->
+          <div class="space-y-1.5">
+            <label for="select-edition" class="block text-xs font-medium text-slate-700">Daily Edition</label>
+            <select id="select-edition" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900">
+              <option value="2026-12-16">16 Dec 2026 — Today's Global Digest</option>
+              <option value="2026-12-15">15 Dec 2026 — APAC &amp; AI Governance Focus</option>
+            </select>
+          </div>
+
+          <!-- Word Budget -->
+          <div class="space-y-2 pt-1 border-t border-slate-100">
+            <div class="flex items-center justify-between">
+              <label for="range-word-cap" class="text-xs font-medium text-slate-700">Word Limit Ceiling</label>
+              <span id="label-word-cap" class="text-xs font-semibold text-slate-900">300 words</span>
+            </div>
+            <input id="range-word-cap" type="range" min="180" max="300" step="10" value="300" class="w-full accent-slate-900 cursor-pointer" />
+            <div class="flex items-center justify-between text-[11px] text-slate-400">
+              <span>180w (Ultra-tight)</span>
+              <span>300w (Max)</span>
+            </div>
+            <label class="flex items-center justify-between gap-2 pt-1 cursor-pointer">
+              <span class="text-xs text-slate-600">Auto-trim to stay within cap</span>
+              <input id="toggle-autofit" type="checkbox" checked class="w-4 h-4 accent-slate-900 rounded" />
+            </label>
+          </div>
+
+          <!-- Bank Focus Filter -->
+          <div class="space-y-2 pt-2 border-t border-slate-100">
+            <span class="block text-xs font-medium text-slate-700">Focus Institutions</span>
+            <div id="bank-filter-container" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Pillar Toggles -->
+          <div class="space-y-2 pt-2 border-t border-slate-100">
+            <span class="block text-xs font-medium text-slate-700">Briefing Pillars</span>
+            <div id="pillar-filter-container" class="grid grid-cols-2 gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- Word Budget Meter Card -->
+        <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-2.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-medium text-slate-700">Live Word Budget</span>
+            <span id="meter-status-text" class="font-semibold text-emerald-600">Within 300-word limit</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="meter-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <p id="meter-detail" class="text-[11px] text-slate-500"></p>
+        </div>
+      </aside>
+
+      <!-- Right Briefing Document Column -->
+      <div class="lg:col-span-8">
+        <article class="brief-paper rounded-xl border border-slate-200 p-5 sm:p-7 space-y-5">
+          <!-- Brief Header -->
+          <div class="border-b border-slate-200 pb-4 flex flex-wrap items-start justify-between gap-3">
+            <div class="space-y-1">
+              <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200/80 px-2.5 py-0.5 rounded-full">
+                Daily Executive Briefing
+              </div>
+              <h2 id="brief-title" class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Corporate Banking Onboarding Intelligence</h2>
+              <p id="brief-subtitle" class="text-xs text-slate-500"></p>
+            </div>
+            <div class="text-right">
+              <div id="brief-word-badge" class="text-xs font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-md">0 words</div>
+              <div class="text-[11px] text-slate-400 mt-1">Read time: ~1 min</div>
+            </div>
+          </div>
+
+          <!-- Dynamic Briefing Body -->
+          <div id="brief-body" class="space-y-4 text-sm leading-relaxed text-slate-800"></div>
+
+          <!-- Footer Note -->
+          <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+            <span id="brief-footer-sources"></span>
+            <span>Prepared for internal senior stakeholder distribution</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- VIEW 2: SIGNAL FEED & CUSTOMIZER -->
+    <section id="view-signals" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Add Custom Signal Form -->
+        <div class="lg:col-span-4 bg-white rounded-xl border border-slate-200 p-4 space-y-3 h-fit">
+          <h2 class="text-sm font-semibold text-slate-900 flex items-center gap-2">
+            <i data-lucide="plus-circle" class="w-4 h-4 text-amber-600"></i>
+            Add Daily Signal
+          </h2>
+          <p class="text-xs text-slate-500">Inject a breaking bank update or internal note into today's 300-word brief.</p>
+          <form id="form-add-signal" class="space-y-3">
+            <div>
+              <label for="input-signal-bank" class="block text-xs font-medium text-slate-700 mb-1">Institution</label>
+              <select id="input-signal-bank" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs">
+                <option value="HSBC">HSBC</option>
+                <option value="Citi">Citi</option>
+                <option value="J.P. Morgan">J.P. Morgan</option>
+                <option value="UBS">UBS</option>
+                <option value="Industry">Industry / Regulator</option>
+              </select>
+            </div>
+            <div>
+              <label for="input-signal-pillar" class="block text-xs font-medium text-slate-700 mb-1">Pillar</label>
+              <select id="input-signal-pillar" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs">
+                <option value="developments">Key Developments</option>
+                <option value="news">News</option>
+                <option value="propositions">Propositions</option>
+                <option value="thought_leadership">Thought Leadership</option>
+              </select>
+            </div>
+            <div>
+              <label for="input-signal-text" class="block text-xs font-medium text-slate-700 mb-1">Concise Summary (15–30 words)</label>
+              <textarea id="input-signal-text" rows="3" required placeholder="e.g., HSBC pilots automated UBO verification across Singapore corporate corridors..." class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900"></textarea>
+            </div>
+            <button type="submit" class="w-full py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition">
+              Pin to Today's Brief
+            </button>
+          </form>
+        </div>
+
+        <!-- Curated Signal List -->
+        <div class="lg:col-span-8 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-white rounded-xl border border-slate-200 px-4 py-3">
+            <div>
+              <h2 class="text-sm font-semibold text-slate-900">Verified 2026 Market &amp; Bank Signals</h2>
+              <p class="text-xs text-slate-500">Toggle signals on/off to curate what enters the &le;300-word briefing.</p>
+            </div>
+            <button id="btn-select-all-signals" type="button" class="text-xs font-medium text-slate-700 hover:text-slate-900 underline">Enable All</button>
+          </div>
+          <div id="signal-list-container" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: DAILY PROMPT BUILDER -->
+    <section id="view-prompt" class="hidden space-y-4">
+      <div class="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-semibold text-slate-900">Master Daily Prompt Template</h2>
+            <p class="text-xs text-slate-500">Synced with your selected banks, pillars, stakeholder audience, and &le;300-word constraint.</p>
+          </div>
+          <button id="btn-copy-prompt" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 inline-flex items-center gap-1.5 transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            Copy Prompt
+          </button>
+        </div>
+
+        <pre id="prompt-output" class="bg-slate-900 text-slate-100 rounded-xl p-4 sm:p-5 text-xs sm:text-sm leading-relaxed whitespace-pre-wrap font-mono overflow-x-auto"></pre>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+          <div class="rounded-lg bg-slate-50 border border-slate-200 p-3">
+            <div class="text-xs font-semibold text-slate-800">Cadence</div>
+            <div class="text-xs text-slate-500 mt-0.5">Daily 07:30 local time (Mon–Fri)</div>
+          </div>
+          <div class="rounded-lg bg-slate-50 border border-slate-200 p-3">
+            <div class="text-xs font-semibold text-slate-800">Hard Ceiling</div>
+            <div id="prompt-cap-summary" class="text-xs text-slate-500 mt-0.5">Max 300 words strictly enforced</div>
+          </div>
+          <div class="rounded-lg bg-slate-50 border border-slate-200 p-3">
+            <div class="text-xs font-semibold text-slate-800">Distribution</div>
+            <div id="prompt-audience-summary" class="text-xs text-slate-500 mt-0.5">Group ExCo &amp; Board Risk Committee</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Stakeholder Email Preview Modal -->
+  <div id="email-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-2xl w-full max-h-[85vh] flex flex-col shadow-xl">
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="mail" class="w-4 h-4 text-slate-700"></i>
+          <h3 class="text-sm font-semibold text-slate-900">Stakeholder Email Dispatch Preview</h3>
+        </div>
+        <button id="btn-close-modal" type="button" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-3 text-xs sm:text-sm">
+        <div class="bg-slate-50 rounded-lg border border-slate-200 p-3 space-y-1 text-xs">
+          <div><span class="font-semibold text-slate-600">To:</span> <span id="modal-to" class="text-slate-800"></span></div>
+          <div><span class="font-semibold text-slate-600">Subject:</span> <span id="modal-subject" class="text-slate-900 font-medium"></span></div>
+        </div>
+        <div id="modal-body" class="text-slate-800 leading-relaxed whitespace-pre-line font-sans border border-slate-100 rounded-lg p-4 bg-white"></div>
+      </div>
+      <div class="px-5 py-3 border-t border-slate-200 flex items-center justify-end gap-2">
+        <button id="btn-modal-copy" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800">Copy Email Body</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-message">Copied to clipboard</span>
+  </div>
+
+  <script>
+    const BANKS = ['HSBC', 'Citi', 'J.P. Morgan', 'UBS', 'Industry'];
+
+    const PILLARS = [
+      { id: 'developments', label: 'Key Developments', icon: 'cpu' },
+      { id: 'news', label: 'News', icon: 'newspaper' },
+      { id: 'propositions', label: 'Propositions', icon: 'briefcase' },
+      { id: 'thought_leadership', label: 'Thought Leadership', icon: 'lightbulb' }
+    ];
+
+    const AUDIENCES = {
+      exco: {
+        label: 'Group ExCo & Board Risk Committee',
+        framing: 'Strategic positioning, competitive onboarding speed, and AI governance exposure across global peers.',
+        recipients: 'ExCo Members, Chair of Group Risk Committee'
+      },
+      cib: {
+        label: 'Head of Corporate & Institutional Banking',
+        framing: 'Commercial client conversion, turnaround compression, and cross-border corporate onboarding propositions.',
+        recipients: 'Head of CIB, Regional Commercial Banking Heads'
+      },
+      kyc: {
+        label: 'Chief Compliance & Global KYC Officer',
+        framing: 'Perpetual KYC, regulator expectations on AI accountability, and digital identity verification controls.',
+        recipients: 'Global Head of FCC, Chief Compliance Officer, KYC Ops Leads'
+      },
+      treasury: {
+        label: 'Global Head of Treasury & Product',
+        framing: 'Tokenized deposits, 24/7 institutional settlement rails, and API/ERP onboarding integration.',
+        recipients: 'Head of Global Liquidity & Cash Management, Product Leads'
+      }
+    };
+
+    const INITIAL_SIGNALS = [
+      {
+        id: 'sig-hsbc-1',
+        edition: '2026-12-16',
+        bank: 'HSBC',
+        pillar: 'developments',
+        priority: 10,
+        enabled: true,
+        concise: 'HSBC digital onboarding synergies delivered 60,000 new-to-bank customers—double Hang Seng’s Q1 pace—while CIB servicing agents cut client resolution times by over 30%.',
+        ultra: 'HSBC digital onboarding added 60k new-to-bank clients; CIB AI agents cut resolution times >30%.',
+        source: 'HSBC Interim Results & Q3 2026'
+      },
+      {
+        id: 'sig-citi-1',
+        edition: '2026-12-16',
+        bank: 'Citi',
+        pillar: 'developments',
+        priority: 9,
+        enabled: true,
+        concise: 'Citi scaled GenAI across 6,000 Services agents in 72 countries, using intelligent document processing to cut corporate onboarding document review times by 80%.',
+        ultra: 'Citi deployed GenAI to 6,000 Services agents in 72 countries, cutting onboarding doc review by 80%.',
+        source: 'Citi Services AI Rollout (2026)'
+      },
+      {
+        id: 'sig-jpm-1',
+        edition: '2026-12-16',
+        bank: 'J.P. Morgan',
+        pillar: 'propositions',
+        priority: 10,
+        enabled: true,
+        concise: 'J.P. Morgan’s Kinexys (~$7bn daily volume) linked with DBS and Partior to offer Tier-1 multinationals 24/7 tokenized USD settlement with embedded KYC/AML screening.',
+        ultra: 'J.P. Morgan Kinexys (~$7bn/day) partnered with DBS/Partior for 24/7 tokenized USD settlement with embedded KYC.',
+        source: 'Kinexys / Partior Update (Nov–Dec 2026)'
+      },
+      {
+        id: 'sig-hsbc-2',
+        edition: '2026-12-16',
+        bank: 'HSBC',
+        pillar: 'propositions',
+        priority: 8,
+        enabled: true,
+        concise: 'HSBC expanded Hong Kong Commercial Data Interchange (CDI) partnerships to streamline SME KYC/KYB and rolled out Smart Checking for trade-finance docs across UK, HK, and UAE.',
+        ultra: 'HSBC expanded HK CDI data ties for SME KYC and launched Smart Checking in UK, HK, and UAE.',
+        source: 'HSBC HK & Trade Updates (2026)'
+      },
+      {
+        id: 'sig-ubs-1',
+        edition: '2026-12-16',
+        bank: 'UBS',
+        pillar: 'news',
+        priority: 8,
+        enabled: true,
+        concise: 'UBS reached 608 live AI use cases (+81% YoY), embedding Harvey in Group Legal and MyPolicies for governance while expanding APAC wealth and corporate hiring in Hong Kong.',
+        ultra: 'UBS hit 608 live AI use cases (+81% YoY), deploying Harvey in Legal alongside HK hiring.',
+        source: 'UBS AI & APAC Disclosures (2026)'
+      },
+      {
+        id: 'sig-citi-2',
+        edition: '2026-12-16',
+        bank: 'Citi',
+        pillar: 'news',
+        priority: 7,
+        enabled: true,
+        concise: 'Citi updated its Online User Agreement to clarify client liability for third-party AI agents and stepped up Hong Kong/Singapore hiring for Global Network Banking KYC ownership.',
+        ultra: 'Citi updated user terms for third-party AI agents and expanded HK/SG corporate KYC hiring.',
+        source: 'Citi Terms & Hiring (Nov–Dec 2026)'
+      },
+      {
+        id: 'sig-ind-1',
+        edition: '2026-12-16',
+        bank: 'Industry',
+        pillar: 'thought_leadership',
+        priority: 9,
+        enabled: true,
+        concise: 'FCA’s Mills Review warns senior managers must evidence AI scope, human judgment gates, and real-time Corporate Digital Identity audit trails for onboarding decisions.',
+        ultra: 'FCA Mills Review requires senior managers to evidence AI gates and real-time CDI audit trails.',
+        source: 'FCA Mills Review / Encompass (2026)'
+      },
+      {
+        id: 'sig-ind-2',
+        edition: '2026-12-16',
+        bank: 'Industry',
+        pillar: 'thought_leadership',
+        priority: 8,
+        enabled: true,
+        concise: 'Capgemini’s 2026 Corporate Banking report shows 71% cite siloed data as the top barrier; AI-led perpetual KYC cuts onboarding turnaround 40–60% and backlogs 50–70%.',
+        ultra: 'Capgemini 2026: 71% cite siloed data; perpetual KYC cuts onboarding time 40–60% and backlogs 50–70%.',
+        source: 'Capgemini / WNS WCIB Report 2026'
+      },
+      {
+        id: 'sig-jpm-2',
+        edition: '2026-12-15',
+        bank: 'J.P. Morgan',
+        pillar: 'developments',
+        priority: 9,
+        enabled: true,
+        concise: 'J.P. Morgan’s €1.4bn+ Corporate Bank tech investment compressed SME and mid-cap onboarding and credit decisions in Germany by over 95%, alongside an Ant Digital agentic-payments paper.',
+        ultra: 'J.P. Morgan’s €1.4bn+ Corporate Bank tech spend cut German SME onboarding/credit times >95%.',
+        source: 'J.P. Morgan Corporate Bank (2026)'
+      },
+      {
+        id: 'sig-ind-3',
+        edition: '2026-12-15',
+        bank: 'Industry',
+        pillar: 'thought_leadership',
+        priority: 7,
+        enabled: true,
+        concise: 'nCino analysis highlights that 79% of banks lose corporate applicants during manual document collection, while 68% of EMEA banks still request duplicate onboarding data.',
+        ultra: 'nCino: 79% of banks see onboarding drop-off in manual doc collection; 68% in EMEA duplicate requests.',
+        source: 'nCino Lifecycle KYC Study'
+      }
+    ];
+
+    const state = {
+      activeTab: 'brief',
+      audience: 'exco',
+      edition: '2026-12-16',
+      wordCap: 300,
+      autoFit: true,
+      selectedBanks: new Set(BANKS),
+      selectedPillars: new Set(PILLARS.map(p => p.id)),
+      signals: JSON.parse(JSON.stringify(INITIAL_SIGNALS)),
+      lastRenderedPlainText: '',
+      lastRenderedMarkdown: ''
+    };
+
+    function countWords(str) {
+      const cleaned = str.trim();
+      if (!cleaned) return 0;
+      return cleaned.split(/\s+/).filter(Boolean).length;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2400);
+    }
+
+    function copyTextSafe(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(label || 'Copied to clipboard');
+        }).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(label || 'Copied to clipboard');
+      } catch (e) {
+        showToast('Copy failed — please select text manually');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function composeBriefing() {
+      const aud = AUDIENCES[state.audience];
+      const editionLabel = state.edition === '2026-12-16' ? '16 Dec 2026' : '15 Dec 2026';
+
+      // Filter eligible signals
+      let eligible = state.signals.filter(s =>
+        s.enabled &&
+        state.selectedBanks.has(s.bank) &&
+        state.selectedPillars.has(s.pillar)
+      );
+
+      // Prefer current edition first, then allow fallback from other edition if needed
+      eligible.sort((a, b) => {
+        const aEd = a.edition === state.edition ? 1 : 0;
+        const bEd = b.edition === state.edition ? 1 : 0;
+        if (aEd !== bEd) return bEd - aEd;
+        return b.priority - a.priority;
+      });
+
+      const headerLine = `Corporate Banking Onboarding Brief (${editionLabel}) — For ${aud.label}`;
+      const framingLine = aud.framing;
+
+      function buildSections(items, mode) {
+        const sections = [];
+        for (const pillar of PILLARS) {
+          if (!state.selectedPillars.has(pillar.id)) continue;
+          const pItems = items.filter(i => i.pillar === pillar.id);
+          if (pItems.length === 0) continue;
+          sections.push({
+            id: pillar.id,
+            label: pillar.label,
+            icon: pillar.icon,
+            items: pItems.map(i => ({
+              id: i.id,
+              bank: i.bank,
+              text: mode === 'ultra' ? i.ultra : i.concise,
+              source: i.source
+            }))
+          });
+        }
+        return sections;
+      }
+
+      function serializePlain(sections, includeFraming) {
+        const parts = [headerLine];
+        if (includeFraming) parts.push(framingLine);
+        for (const sec of sections) {
+          parts.push(sec.label + ':');
+          for (const it of sec.items) {
+            parts.push(`- ${it.text}`);
+          }
+        }
+        return parts.join('\n');
+      }
+
+      let chosen = [...eligible];
+      let mode = 'concise';
+      let includeFraming = true;
+      let sections = buildSections(chosen, mode);
+      let plain = serializePlain(sections, includeFraming);
+      let words = countWords(plain);
+
+      if (state.autoFit && words > state.wordCap) {
+        // Step 1: switch to ultra concise phrasing
+        mode = 'ultra';
+        sections = buildSections(chosen, mode);
+        plain = serializePlain(sections, includeFraming);
+        words = countWords(plain);
+
+        // Step 2: drop framing line if still over
+        if (words > state.wordCap) {
+          includeFraming = false;
+          plain = serializePlain(sections, includeFraming);
+          words = countWords(plain);
+        }
+
+        // Step 3: trim lowest priority items while preserving pillar diversity
+        while (words > state.wordCap && chosen.length > 1) {
+          const pillarCounts = {};
+          for (const item of chosen) {
+            pillarCounts[item.pillar] = (pillarCounts[item.pillar] || 0) + 1;
+          }
+          // Find lowest priority item whose pillar has >1 item, else lowest overall
+          let dropIdx = -1;
+          for (let i = chosen.length - 1; i >= 0; i--) {
+            if (pillarCounts[chosen[i].pillar] > 1) {
+              dropIdx = i;
+              break;
+            }
+          }
+          if (dropIdx === -1) dropIdx = chosen.length - 1;
+          chosen.splice(dropIdx, 1);
+          sections = buildSections(chosen, mode);
+          plain = serializePlain(sections, includeFraming);
+          words = countWords(plain);
+        }
+      }
+
+      const mdParts = [`# ${headerLine}`];
+      if (includeFraming) mdParts.push(`*${framingLine}*`);
+      for (const sec of sections) {
+        mdParts.push(`\n## ${sec.label}`);
+        for (const it of sec.items) {
+          mdParts.push(`- **${it.bank}:** ${it.text}`);
+        }
+      }
+
+      return {
+        headerLine,
+        framingLine: includeFraming ? framingLine : '',
+        sections,
+        plain,
+        markdown: mdParts.join('\n'),
+        wordCount: words,
+        totalAvailable: eligible.length,
+        includedCount: chosen.length,
+        mode
+      };
+    }
+
+    function renderBankFilters() {
+      const container = document.getElementById('bank-filter-container');
+      container.innerHTML = '';
+      for (const bank of BANKS) {
+        const active = state.selectedBanks.has(bank);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = active
+          ? 'px-2.5 py-1 rounded-md text-xs font-medium bg-slate-900 text-white transition'
+          : 'px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+        btn.textContent = bank;
+        btn.addEventListener('click', () => {
+          if (state.selectedBanks.has(bank)) {
+            if (state.selectedBanks.size > 1) state.selectedBanks.delete(bank);
+            else showToast('Keep at least one institution selected');
+          } else {
+            state.selectedBanks.add(bank);
+          }
+          renderAll();
+        });
+        container.appendChild(btn);
+      }
+    }
+
+    function renderPillarFilters() {
+      const container = document.getElementById('pillar-filter-container');
+      container.innerHTML = '';
+      for (const p of PILLARS) {
+        const active = state.selectedPillars.has(p.id);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = active
+          ? 'px-2.5 py-1.5 rounded-md text-xs font-medium bg-amber-50 text-amber-900 border border-amber-300 text-left truncate transition'
+          : 'px-2.5 py-1.5 rounded-md text-xs font-medium bg-slate-50 text-slate-500 border border-slate-200 text-left truncate hover:bg-slate-100 transition';
+        btn.textContent = p.label;
+        btn.addEventListener('click', () => {
+          if (state.selectedPillars.has(p.id)) {
+            if (state.selectedPillars.size > 1) state.selectedPillars.delete(p.id);
+            else showToast('Keep at least one pillar selected');
+          } else {
+            state.selectedPillars.add(p.id);
+          }
+          renderAll();
+        });
+        container.appendChild(btn);
+      }
+    }
+
+    function renderBrief() {
+      const brief = composeBriefing();
+      state.lastRenderedPlainText = brief.plain;
+      state.lastRenderedMarkdown = brief.markdown;
+
+      const aud = AUDIENCES[state.audience];
+      const editionLabel = state.edition === '2026-12-16' ? '16 Dec 2026' : '15 Dec 2026';
+
+      document.getElementById('header-date-badge').innerHTML = `<i data-lucide="calendar" class="w-3.5 h-3.5 text-amber-400"></i> ${editionLabel}`;
+      document.getElementById('brief-subtitle').textContent = `Audience: ${aud.label} • ${editionLabel}`;
+      document.getElementById('brief-word-badge').textContent = `${brief.wordCount} words`;
+      document.getElementById('header-word-count').textContent = brief.wordCount;
+      document.getElementById('header-word-cap').textContent = state.wordCap;
+      document.getElementById('label-word-cap').textContent = `${state.wordCap} words`;
+
+      // Update word pill & meter colors
+      const pct = Math.min(100, Math.round((brief.wordCount / state.wordCap) * 100));
+      const meterBar = document.getElementById('meter-bar');
+      const meterStatus = document.getElementById('meter-status-text');
+      const headerPill = document.getElementById('header-word-pill');
+      meterBar.style.width = pct + '%';
+
+      if (brief.wordCount <= state.wordCap) {
+        meterBar.className = 'h-full bg-emerald-500 transition-all duration-300';
+        meterStatus.className = 'font-semibold text-emerald-600';
+        meterStatus.textContent = `Within ${state.wordCap}-word limit`;
+        headerPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+      } else {
+        meterBar.className = 'h-full bg-rose-500 transition-all duration-300';
+        meterStatus.className = 'font-semibold text-rose-600';
+        meterStatus.textContent = `Over limit by ${brief.wordCount - state.wordCap} words`;
+        headerPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/20 text-rose-200 border border-rose-500/40';
+      }
+
+      document.getElementById('meter-detail').textContent =
+        `Showing ${brief.includedCount} of ${brief.totalAvailable} matching signals (${brief.mode === 'ultra' ? 'ultra-concise' : 'executive'} phrasing).`;
+
+      const bodyEl = document.getElementById('brief-body');
+      bodyEl.innerHTML = '';
+
+      if (brief.framingLine) {
+        const framingP = document.createElement('p');
+        framingP.className = 'text-xs sm:text-sm text-slate-600 italic bg-slate-50 border-l-2 border-amber-400 pl-3 py-1.5 rounded-r';
+        framingP.textContent = brief.framingLine;
+        bodyEl.appendChild(framingP);
+      }
+
+      if (brief.sections.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'text-center py-8 text-sm text-slate-500';
+        empty.textContent = 'No signals match your current filters. Enable signals in the Signal Feed tab.';
+        bodyEl.appendChild(empty);
+      } else {
+        for (const sec of brief.sections) {
+          const secDiv = document.createElement('div');
+          secDiv.className = 'space-y-2';
+
+          const h3 = document.createElement('h3');
+          h3.className = 'text-xs font-bold uppercase tracking-wider text-slate-900 flex items-center gap-1.5';
+          h3.innerHTML = `<i data-lucide="${sec.icon}" class="w-3.5 h-3.5 text-amber-600"></i> <span>${sec.label}</span>`;
+          secDiv.appendChild(h3);
+
+          const ul = document.createElement('ul');
+          ul.className = 'space-y-1.5';
+          for (const item of sec.items) {
+            const li = document.createElement('li');
+            li.className = 'flex items-start gap-2 text-xs sm:text-sm text-slate-800';
+            li.innerHTML = `<span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0"></span><span><strong class="font-semibold text-slate-900">${item.bank}:</strong> ${item.text}</span>`;
+            ul.appendChild(li);
+          }
+          secDiv.appendChild(ul);
+          bodyEl.appendChild(secDiv);
+        }
+      }
+
+      const activeBanks = Array.from(state.selectedBanks).join(', ');
+      document.getElementById('brief-footer-sources').textContent = `Coverage: ${activeBanks}`;
+    }
+
+    function renderSignalFeed() {
+      const activeCount = state.signals.filter(s => s.enabled).length;
+      document.getElementById('active-signal-count').textContent = activeCount;
+
+      const container = document.getElementById('signal-list-container');
+      container.innerHTML = '';
+
+      for (const sig of state.signals) {
+        const pillarObj = PILLARS.find(p => p.id === sig.pillar);
+        const card = document.createElement('div');
+        card.className = `bg-white rounded-xl border p-3.5 transition flex items-start justify-between gap-3 ${sig.enabled ? 'border-slate-200' : 'border-slate-200/60 opacity-60'}`;
+
+        const left = document.createElement('div');
+        left.className = 'space-y-1 min-w-0';
+        left.innerHTML = `
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-900 text-white">${sig.bank}</span>
+            <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200">${pillarObj ? pillarObj.label : sig.pillar}</span>
+            <span class="text-[11px] text-slate-400">${sig.source}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-800 leading-snug">${sig.concise}</p>
+        `;
+
+        const toggle = document.createElement('input');
+        toggle.type = 'checkbox';
+        toggle.checked = sig.enabled;
+        toggle.className = 'w-4 h-4 mt-1 accent-slate-900 cursor-pointer shrink-0';
+        toggle.setAttribute('aria-label', `Include ${sig.bank} signal`);
+        toggle.addEventListener('change', () => {
+          sig.enabled = toggle.checked;
+          renderAll();
+        });
+
+        card.appendChild(left);
+        card.appendChild(toggle);
+        container.appendChild(card);
+      }
+    }
+
+    function renderPromptBuilder() {
+      const aud = AUDIENCES[state.audience];
+      const banks = Array.from(state.selectedBanks).join(', ');
+      const pillars = PILLARS.filter(p => state.selectedPillars.has(p.id)).map(p => p.label).join(', ');
+
+      const promptText = `Role: Senior Corporate Banking Intelligence Analyst.
+Task: Produce a daily executive briefing summarizing the latest ${pillars} relating to corporate banking onboarding, digital KYC/KYB, and institutional client implementation.
+Institution Focus: ${banks} (prioritizing global Tier-1 benchmarks).
+Target Audience: ${aud.label} — tailor emphasis toward ${aud.framing.toLowerCase()}
+Format & Constraints:
+- Strictly NO MORE THAN ${state.wordCap} words total (including headers and bullets).
+- Organize into concise sections matching: ${pillars}.
+- Lead each bullet with the institution name and concrete metrics, product names, or regulatory implications.
+- Tone: Crisp, board-ready, zero filler.`;
+
+      document.getElementById('prompt-output').textContent = promptText;
+      document.getElementById('prompt-cap-summary').textContent = `Max ${state.wordCap} words strictly enforced`;
+      document.getElementById('prompt-audience-summary').textContent = aud.label;
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      const tabs = ['brief', 'signals', 'prompt'];
+      for (const t of tabs) {
+        const view = document.getElementById(`view-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          view.classList.remove('hidden');
+          btn.className = 'tab-active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition';
+        } else {
+          view.classList.add('hidden');
+          btn.className = 'tab-inactive px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition';
+        }
+      }
+    }
+
+    function renderAll() {
+      renderBankFilters();
+      renderPillarFilters();
+      renderBrief();
+      renderSignalFeed();
+      renderPromptBuilder();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    // Event Listeners
+    document.getElementById('tab-btn-brief').addEventListener('click', () => switchTab('brief'));
+    document.getElementById('tab-btn-signals').addEventListener('click', () => switchTab('signals'));
+    document.getElementById('tab-btn-prompt').addEventListener('click', () => switchTab('prompt'));
+
+    document.getElementById('select-audience').addEventListener('change', (e) => {
+      state.audience = e.target.value;
+      renderAll();
+    });
+
+    document.getElementById('select-edition').addEventListener('change', (e) => {
+      state.edition = e.target.value;
+      renderAll();
+    });
+
+    document.getElementById('range-word-cap').addEventListener('input', (e) => {
+      state.wordCap = parseInt(e.target.value, 10);
+      renderAll();
+    });
+
+    document.getElementById('toggle-autofit').addEventListener('change', (e) => {
+      state.autoFit = e.target.checked;
+      renderAll();
+    });
+
+    document.getElementById('btn-reset-defaults').addEventListener('click', () => {
+      state.audience = 'exco';
+      state.edition = '2026-12-16';
+      state.wordCap = 300;
+      state.autoFit = true;
+      state.selectedBanks = new Set(BANKS);
+      state.selectedPillars = new Set(PILLARS.map(p => p.id));
+      state.signals = JSON.parse(JSON.stringify(INITIAL_SIGNALS));
+      document.getElementById('select-audience').value = 'exco';
+      document.getElementById('select-edition').value = '2026-12-16';
+      document.getElementById('range-word-cap').value = '300';
+      document.getElementById('toggle-autofit').checked = true;
+      renderAll();
+      showToast('Briefing reset to defaults');
+    });
+
+    document.getElementById('btn-copy-brief').addEventListener('click', () => {
+      copyTextSafe(state.lastRenderedPlainText, 'Daily brief copied to clipboard');
+    });
+
+    document.getElementById('btn-copy-prompt').addEventListener('click', () => {
+      const promptText = document.getElementById('prompt-output').textContent;
+      copyTextSafe(promptText, 'Daily prompt copied to clipboard');
+    });
+
+    document.getElementById('btn-download-md').addEventListener('click', () => {
+      const blob = new Blob([state.lastRenderedMarkdown], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `corporate-onboarding-brief-${state.edition}.md`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Exported Markdown brief');
+    });
+
+    document.getElementById('btn-select-all-signals').addEventListener('click', () => {
+      for (const s of state.signals) s.enabled = true;
+      renderAll();
+      showToast('All signals enabled');
+    });
+
+    document.getElementById('form-add-signal').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const bank = document.getElementById('input-signal-bank').value;
+      const pillar = document.getElementById('input-signal-pillar').value;
+      const text = document.getElementById('input-signal-text').value.trim();
+      if (!text) return;
+
+      state.signals.unshift({
+        id: 'sig-custom-' + Date.now(),
+        edition: state.edition,
+        bank,
+        pillar,
+        priority: 11,
+        enabled: true,
+        concise: text,
+        ultra: text,
+        source: 'Custom Stakeholder Note'
+      });
+      state.selectedBanks.add(bank);
+      state.selectedPillars.add(pillar);
+      document.getElementById('input-signal-text').value = '';
+      renderAll();
+      switchTab('brief');
+      showToast('Custom signal pinned to today’s brief');
+    });
+
+    // Email Preview Modal
+    document.getElementById('btn-preview-email').addEventListener('click', () => {
+      const aud = AUDIENCES[state.audience];
+      const editionLabel = state.edition === '2026-12-16' ? '16 Dec 2026' : '15 Dec 2026';
+      document.getElementById('modal-to').textContent = aud.recipients;
+      document.getElementById('modal-subject').textContent = `[Daily Brief] Corporate Banking Onboarding Intelligence — ${editionLabel}`;
+      document.getElementById('modal-body').textContent = state.lastRenderedPlainText;
+      document.getElementById('email-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-close-modal').addEventListener('click', () => {
+      document.getElementById('email-modal').classList.add('hidden');
+    });
+
+    document.getElementById('email-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'email-modal') {
+        document.getElementById('email-modal').classList.add('hidden');
+      }
+    });
+
+    document.getElementById('btn-modal-copy').addEventListener('click', () => {
+      copyTextSafe(state.lastRenderedPlainText, 'Email body copied');
+    });
+
+    // Load external daily_signals.json when hosted alongside backend output
+    async function loadDailySignals() {
+      try {
+        const res = await fetch('./daily_signals.json', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            state.signals = data;
+          }
+        }
+      } catch (_) {
+        // Fallback to built-in INITIAL_SIGNALS when opened standalone
+      }
+      renderAll();
+    }
+
+    // Initial render
+    window.addEventListener('DOMContentLoaded', loadDailySignals);
+  </script>
+</body>
+</html>
